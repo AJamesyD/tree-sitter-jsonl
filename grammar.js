@@ -7,11 +7,17 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-module.exports = grammar({
+const json = require("tree-sitter-json/grammar");
+
+module.exports = grammar(json, {
   name: "jsonl",
 
+
   rules: {
-    // TODO: add the actual grammar rules
-    source_file: $ => "hello"
+    // New root rule that handles multiple lines
+    document: $ => repeat(seq(
+      field('line', $._value),
+      /\n/
+    )),
   }
 });
