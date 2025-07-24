@@ -1,0 +1,38 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "jsonl",
+      "camelcase": "Jsonl",
+      "title": "JSON Lines",
+      "scope": "source.jsonl",
+      "file-types": [
+        "jsonl"
+      ],
+      "injection-regex": "^jsonl$",
+      "class-name": "TreeSitterJsonl"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "JSON Lines grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Aidan De Angelis"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/AJamesyD/tree-sitter-jsonl"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
