@@ -1,0 +1,95 @@
+================================================================================
+Single empty JSON
+================================================================================
+
+{}
+
+--------------------------------------------------------------------------------
+
+(document
+  line: (object))
+
+================================================================================
+Multiple empty JSON
+================================================================================
+
+{}
+{}
+{}
+
+--------------------------------------------------------------------------------
+
+(document
+  line: (object)
+  line: (object)
+  line: (object))
+
+================================================================================
+Simple
+================================================================================
+
+{"foo": "bar"}
+{"baz": "qux"}
+{"qux": "quux"}
+
+--------------------------------------------------------------------------------
+
+(document
+  line: (object
+    (pair
+      key: (string
+        (string_content))
+      value: (string
+        (string_content))))
+  line: (object
+    (pair
+      key: (string
+        (string_content))
+      value: (string
+        (string_content))))
+  line: (object
+    (pair
+      key: (string
+        (string_content))
+      value: (string
+        (string_content)))))
+
+================================================================================
+Complex
+================================================================================
+
+{"foo": "bar"}
+{"bar": 1}
+{"baz": true}
+{"qux": ["quux"]}
+["quux"]
+
+--------------------------------------------------------------------------------
+
+(document
+  line: (object
+    (pair
+      key: (string
+        (string_content))
+      value: (string
+        (string_content))))
+  line: (object
+    (pair
+      key: (string
+        (string_content))
+      value: (number)))
+  line: (object
+    (pair
+      key: (string
+        (string_content))
+      value: (true)))
+  line: (object
+    (pair
+      key: (string
+        (string_content))
+      value: (array
+        (string
+          (string_content)))))
+  line: (array
+    (string
+      (string_content))))
